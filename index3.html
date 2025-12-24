@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Love Letter 💕</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fde2e4, #e9d5ff, #dbeafe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  /* ENVELOPE */
+  .envelope {
+    width: 280px;
+    height: 190px;
+    background: #fbcfe8;
+    border-radius: 16px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+    z-index: 5;
+  }
+
+  .flap {
+    position: absolute;
+    inset: 0;
+    background: #f9a8d4;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  /* LETTER */
+  .letter {
+    position: absolute;
+    width: 260px;
+    height: 200px;
+    background: #fff7ed;
+    border-radius: 14px;
+    padding: 16px;
+    box-sizing: border-box;
+    top: 20px;
+    left: 10px;
+    transform: translateY(120%);
+    transition: transform 1s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  }
+
+  .envelope.open .letter {
+    transform: translateY(-110%);
+  }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    transition: transform 0.8s ease;
+  }
+
+  .page.flip {
+    transform: rotateY(-180deg);
+  }
+
+  .page-content {
+    font-size: 14px;
+    color: #6b7280;
+    white-space: pre-line;
+    text-align: center;
+  }
+
+  .page img {
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 12px;
+    border: 3px solid #fbcfe8;
+  }
+
+  /* MOTU (CUTE BEAR) */
+  .motu {
+    position: absolute;
+    bottom: -220px;
+    right: 20px;
+    width: 160px;
+    transition: bottom 1s ease;
+  }
+
+  .motu.show {
+    bottom: 20px;
+  }
+
+  /* HEART BUTTON */
+  .heart-btn {
+    position: absolute;
+    top: -20px;
+    left: -30px;
+    background: #fb7185;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  }
+
+  /* LINK BUTTON */
+  .link-btn {
+    position: absolute;
+    top: -60px;
+    right: 0;
+    background: #c084fc;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+  <div class="flap"></div>
+  <div class="letter" id="letter">
+    <div class="page" id="page"></div>
+  </div>
+</div>
+
+<!-- MOTU -->
+<div class="motu" id="motu">
+  <button class="heart-btn" onclick="nextPage()">💖</button>
+  <button class="link-btn" onclick="copyLink()">Copy Link</button>
+
+  <!-- Cute Bear SVG -->
+  <svg viewBox="0 0 200 240">
+    <circle cx="100" cy="70" r="40" fill="#fde68a"/>
+    <circle cx="65" cy="40" r="18" fill="#fde68a"/>
+    <circle cx="135" cy="40" r="18" fill="#fde68a"/>
+    <circle cx="88" cy="70" r="5" fill="#111827"/>
+    <circle cx="112" cy="70" r="5" fill="#111827"/>
+    <path d="M90 85 Q100 92 110 85" stroke="#111827" stroke-width="3" fill="none"/>
+    <rect x="55" y="115" width="90" height="90" rx="30" fill="#f472b6"/>
+  </svg>
+</div>
+
+<script>
+  const pages = [
+    {
+      text:
+`Hi my love 💕
+This letter is small,
+but every word carries
+a piece of my heart.
+Tap the heart gently,
+I have more to tell you.`
+    },
+    {
+      text:
+`This moment reminds me
+how lucky I am to have you.
+Your presence feels safe,
+warm, and quietly magical.
+I smile more because of you.`,
+      img: "pic2.jpg"
+    },
+    {
+      text:
+`If love were a language,
+you would be my favorite sentence.
+Simple, comforting,
+and something I want
+to read again and again.`
+    },
+    {
+      text:
+`No matter where life takes us,
+I hope you always remember this:
+you are valued,
+you are cherished,
+and you matter deeply to me.`
+    },
+    {
+      text:
+`And finally…
+thank you for being you.
+My favorite feeling is knowing
+that my heart chose yours.
+Always, quietly, endlessly 💖`,
+      img: "pic5.jpg"
+    }
+  ];
+
+  let current = 0;
+  let opened = false;
+
+  function openLetter() {
+    if (opened) return;
+    opened = true;
+    document.getElementById("envelope").classList.add("open");
+    document.getElementById("motu").classList.add("show");
+    renderPage();
+  }
+
+  function renderPage() {
+    const page = document.getElementById("page");
+    page.innerHTML = "";
+
+    const text = document.createElement("div");
+    text.className = "page-content";
+    text.innerText = pages[current].text;
+    page.appendChild(text);
+
+    if (pages[current].img) {
+      const img = document.createElement("img");
+      img.src = pages[current].img;
+      page.appendChild(img);
+    }
+  }
+
+  function nextPage() {
+    if (current >= pages.length - 1) return;
+    current++;
+    renderPage();
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Link copied 💕");
+  }
+</script>
+
+</body>
+</html>
